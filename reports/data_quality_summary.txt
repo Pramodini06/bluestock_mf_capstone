@@ -1,0 +1,23 @@
+DATA QUALITY SUMMARY - Day 1 ingestion
+
+Datasets loaded:
+  01_fund_master.csv: 40 rows x 15 columns
+  02_nav_history.csv: 46,000 rows x 3 columns
+  03_aum_by_fund_house.csv: 90 rows x 5 columns
+  04_monthly_sip_inflows.csv: 48 rows x 6 columns
+  05_category_inflows.csv: 144 rows x 3 columns
+  06_industry_folio_count.csv: 21 rows x 6 columns
+  07_scheme_performance.csv: 40 rows x 19 columns
+  08_investor_transactions.csv: 32,778 rows x 13 columns
+  09_portfolio_holdings.csv: 322 rows x 8 columns
+  10_benchmark_indices.csv: 8,050 rows x 3 columns
+
+AMFI code validation:
+  fund_master codes: 40
+  nav_history codes: 40
+  codes in fund_master but not in nav_history: none
+  codes in nav_history but not in fund_master: none
+  NAV rows per scheme: min 1150, max 1150; date range 2022-01-03 to 2026-05-29
+
+Anomalies found:
+  - 04_monthly_sip_inflows.csv: column 'yoy_growth_pct' has 12 missing values
