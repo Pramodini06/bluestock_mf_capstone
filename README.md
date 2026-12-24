@@ -51,3 +51,36 @@ python scripts/live_nav_fetch.py
 - `07_scheme_performance.csv` and `09_portfolio_holdings.csv` are synthetic, so some values look unrealistic (for example, a Power Grid weight of 13.85% in SBI Bluechip). These need a sense check before analysis.
 
 **Live NAV fetch:** 6/6 schemes saved to `data/raw/`.
+
+## Day 2: Data cleaning and SQLite database
+
+### How to run
+Run these from the project root (the folder containing `data/`):
+```
+pip install tabulate
+python clean_data.py
+python load_db.py
+python run_queries.py
+python generate_data_dictionary.py
+```
+
+### Files
+- `clean_data.py`: cleans the datasets and writes 10 `*_clean.csv` files to `data/processed/`, plus `cleaning_report.md` and `rejected_transactions.csv`
+- `schema.sql`: SQLite star schema (`dim_fund`, `dim_date`, `fact_nav`, `fact_transactions`, `fact_performance`, `fact_aum`) with primary and foreign keys
+- `load_db.py`: creates `bluestock_mf.db` with SQLAlchemy `to_sql` and verifies row counts and foreign keys (`data/processed/row_count_check.md`)
+- `queries.sql`: 10 analytical queries; `run_queries.py` runs them and saves `reports/query_results.md`
+- `generate_data_dictionary.py`: builds `data_dictionary.md` (all columns, types, business definitions, source files)
+
+### Cleaning rules
+- **nav_history:** dates parsed, sorted by `amfi_code` + `date`, duplicates removed, NAV must be > 0, weekends and holidays forward-filled (`is_filled = 1`)
+- **investor_transactions:** type standardised to SIP / Lumpsum / Redemption, amount > 0, dates normalised, KYC checked against Verified / Pending / Rejected (anything else becomes Unknown); invalid rows go to `rejected_transactions.csv`
+- **scheme_performance:** values coerced to numeric, expense ratio checked against 0.1% to 2.5%, anomalies flagged in `anomaly_flag` and `anomaly_reason`
+
+### Cleaning results
+- nav_history: 46,000 source rows, <cleaned rows> after forward-fill
+- investor_transactions: 32,778 source rows, <cleaned rows>, <rejected rows> rejected
+- scheme_performance: <n> rows flagged as anomalies (for example, liquid funds have Sharpe ratios equal to their 3-year return)
+- Row counts: cleaned CSVs match the database tables, with 0 foreign key violations
+
+### Database
+Star schema in `bluestock_mf.db`. Supporting tables (`monthly_sip_inflows`, `category_inflows`, `industry_folio_count`, `portfolio_holdings`, `benchmark_indices`) are loaded as-is. See `data_dictionary.md` for every column.
