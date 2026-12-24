@@ -84,3 +84,32 @@ python generate_data_dictionary.py
 
 ### Database
 Star schema in `bluestock_mf.db`. Supporting tables (`monthly_sip_inflows`, `category_inflows`, `industry_folio_count`, `portfolio_holdings`, `benchmark_indices`) are loaded as-is. See `data_dictionary.md` for every column.
+
+## Day 3: Mutual fund performance analytics
+
+### How to run
+Run from the project root (the folder containing `data/`):
+
+```cmd
+python -m pip install -r requirements.txt
+jupyter notebook notebooks\Performance_Analytics.ipynb
+```
+
+Open the notebook and choose **Kernel → Restart & Run All**. The notebook locates the project root relative to its own working directory, reads the cleaned NAV, fund master and benchmark files from `data/processed/`, and writes its outputs to the project root.
+
+### Analysis
+- Computes daily NAV returns for all 40 schemes and prints distribution and extreme-move checks.
+- Compares 1-year, 3-year and 5-year CAGR. The available NAV history runs from 2022-01-03 to 2026-05-29, so 5-year CAGR is unavailable and is left blank.
+- Calculates annualized Sharpe and Sortino ratios using a 6.5% annual risk-free rate and 252 trading days.
+- Regresses each fund's daily returns on NIFTY100 returns to estimate annualized alpha and beta.
+- Calculates maximum drawdown and its peak-to-trough dates.
+- Ranks funds with a 0–100 weighted score: 30% 3-year CAGR, 25% Sharpe, 20% alpha, 15% inverse expense ratio and 10% inverse drawdown severity.
+- Plots the five highest-scoring funds against NIFTY50 and NIFTY100 over the available three-year window and calculates annualized tracking error.
+
+### Outputs
+- `fund_scorecard.csv`: all 40 schemes, score inputs, component ranks and overall rank.
+- `alpha_beta.csv`: alpha, beta, regression statistics, CAGR and drawdown fields for all schemes.
+- `cagr_comparison.csv`: CAGR values and period start dates for all schemes.
+- `tracking_error_top5.csv`: annualized tracking error against NIFTY50 and NIFTY100 for the top five funds.
+- `benchmark_comparison.png`: indexed growth comparison chart.
+- `notebooks/Performance_Analytics.ipynb`: executed analysis and reproducible workflow.
