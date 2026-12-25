@@ -113,3 +113,20 @@ Open the notebook and choose **Kernel → Restart & Run All**. The notebook loca
 - `tracking_error_top5.csv`: annualized tracking error against NIFTY50 and NIFTY100 for the top five funds.
 - `benchmark_comparison.png`: indexed growth comparison chart.
 - `notebooks/Performance_Analytics.ipynb`: executed analysis and reproducible workflow.
+
+## Day 4: Exploratory data analysis
+
+### How to run
+From the project root:
+
+```cmd
+jupyter notebook notebooks\EDA_Analysis.ipynb
+```
+
+Choose **Kernel → Restart & Run All**. The notebook reads the cleaned CSVs from `data/processed/` and exports 18 report-ready PNG charts to `reports/eda_charts/`; interactive Plotly charts display in Jupyter.
+
+### Analysis and coverage
+The notebook includes all 40 daily NAV histories, fund-house AUM snapshots by year, monthly SIP inflows, category inflows, investor demographics and geography, folio growth, a 10-fund daily return correlation matrix, and equal-weighted equity-fund sector allocation. Ten data-backed EDA findings appear in Markdown with chart references.
+
+The source windows vary by dataset: NAV ends 2026-05-29; AUM has nine reporting dates; investor transactions run through 2025-05-30; category inflows cover 12 months; folio observations are quarterly; and portfolio holdings are a 2025-12-31 snapshot. The notebook labels these coverage limits in its introduction.
+
