@@ -152,3 +152,7 @@ Omit `--risk-appetite` to enter `Low`, `Moderate`, or `High` at the prompt. The 
 - `reports/sector_hhi_concentration.png`: visual comparison of sector HHI across represented equity funds.
 
 Investor and SIP continuity results use the available transaction window, 2024-01-01 through 2025-05-30. Rolling Sharpe follows the requested formula without risk-free subtraction; historical VaR and CVaR are reported as signed returns, so more negative values indicate worse downside tails.
+
+## Capstone task tracker
+
+- [x] Advanced analytics task: calculate VaR/CVaR and rolling Sharpe, analyze investor cohorts and SIP continuity, build the risk-appetite recommender, and compare sector HHI.
