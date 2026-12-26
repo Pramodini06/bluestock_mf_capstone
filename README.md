@@ -130,3 +130,25 @@ The notebook includes all 40 daily NAV histories, fund-house AUM snapshots by ye
 
 The source windows vary by dataset: NAV ends 2026-05-29; AUM has nine reporting dates; investor transactions run through 2025-05-30; category inflows cover 12 months; folio observations are quarterly; and portfolio holdings are a 2025-12-31 snapshot. The notebook labels these coverage limits in its introduction.
 
+
+## Day 5: Advanced risk and investor analytics
+
+### How to run
+From the project root:
+
+```cmd
+jupyter notebook notebooks\Advanced_Analytics.ipynb
+python recommender.py --risk-appetite Moderate
+```
+
+Omit `--risk-appetite` to enter `Low`, `Moderate`, or `High` at the prompt. The recommender uses historical daily Sharpe with a 6.5% annual risk-free rate and 252 trading days. Its risk bands are Low → Low; Moderate → Moderate and Moderately High; High → High and Very High.
+
+### Analysis and outputs
+- `var_cvar_report.csv`: signed 5th-percentile daily return and mean return below that threshold for all 40 schemes.
+- `reports/rolling_sharpe_chart.png`: rolling 90-day mean / standard deviation × √252 for five funds with the highest full-history Sharpe.
+- `investor_cohort_report.csv`: first-transaction-year SIP averages, gross SIP plus lumpsum contributions, and most frequent SIP fund.
+- `sip_continuity_report.csv`: investors with at least six SIP transactions, average gap, and the >35-day at-risk flag.
+- `sector_hhi_report.csv`: sector HHI for equity schemes represented in the 2025-12-31 holdings snapshot.
+- `reports/sector_hhi_concentration.png`: visual comparison of sector HHI across represented equity funds.
+
+Investor and SIP continuity results use the available transaction window, 2024-01-01 through 2025-05-30. Rolling Sharpe follows the requested formula without risk-free subtraction; historical VaR and CVaR are reported as signed returns, so more negative values indicate worse downside tails.
